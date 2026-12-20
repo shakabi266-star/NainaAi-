@@ -1,0 +1,18 @@
+name = "naina-ai-video-api"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+
+# After creating Cloudflare resources, replace the placeholders below.
+# Uncomment and set your real D1 database_id. Never put passwords or API tokens here.
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "naina-ai-db"
+# database_id = "PASTE_D1_DATABASE_ID_HERE"
+#
+# [[r2_buckets]]
+# binding = "VIDEOS"
+# bucket_name = "naina-ai-videos"
+
+[vars]
+ALLOWED_ORIGIN = "*"
