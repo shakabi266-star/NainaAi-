@@ -1,5 +1,7 @@
 import { mkdir, copyFile } from "node:fs/promises";
 
 await mkdir("www", { recursive: true });
-await copyFile("index.html", "www/index.html");
+for (const file of ["index.html", "engine.js"]) {
+  await copyFile(file, `www/${file}`);
+}
 console.log("Web app prepared in www/");
