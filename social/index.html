@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14"><title>Naina Social</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d14;--card:#121624;--line:#232a3d;--muted:#8f9bb3;--text:#f3f5fb;--a:#8b7cff;--b:#ff5d8f;--c:#ffb84d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+#app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:78px}
+header{position:sticky;top:0;z-index:5;background:#0b0d14ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;padding-top:env(safe-area-inset-top)}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(100deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ib{background:none;border:0;font-size:22px;cursor:pointer;padding:6px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:14px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.story{flex:none;width:68px;text-align:center;cursor:pointer;font-size:11px;color:var(--muted)}
+.ring{width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(var(--c),var(--b),var(--a),var(--c));margin:0 auto 4px}.ring.seen{background:#2a3148}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--bg)}
+.ring .av{width:100%;height:100%;border:3px solid var(--bg)}
+.post{border-bottom:1px solid var(--line);padding-bottom:10px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px}.ph .av{width:34px;height:34px;font-size:14px}.ph b{font-size:14px}.ph small{color:var(--muted);display:block;font-size:11px;margin-top:-3px}.ph .sp{flex:1}
+.img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#05070c;position:relative;user-select:none}
+.imgw{position:relative}.heart{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;pointer-events:none;opacity:0;transform:scale(.5);transition:.25s}.heart.on{opacity:.95;transform:scale(1)}
+.acts{display:flex;gap:4px;padding:6px 8px}.acts .sp{flex:1}.liked{color:var(--b)}
+.meta{padding:0 14px}.meta b{font-size:14px}.cm{color:var(--muted);font-size:13px;cursor:pointer;margin-top:3px}.cmt{font-size:14px;margin-top:2px}
+.add{display:flex;gap:8px;padding:8px 14px 0}.add input{flex:1;background:#0d111d;border:1px solid var(--line);border-radius:20px;padding:8px 14px;outline:none}.add button{background:none;border:0;color:var(--a);font-weight:700;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0b0d14f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:520px;margin:auto;display:flex;justify-content:space-around;height:56px;align-items:center}
+nav button{background:none;border:0;font-size:24px;opacity:.55;cursor:pointer;padding:8px 18px}nav button.on{opacity:1}
+nav .plus{background:linear-gradient(100deg,var(--a),var(--b));border-radius:12px;opacity:1;font-size:20px;padding:6px 16px;color:#fff;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:pointer}
+.pad{padding:16px}.field{width:100%;background:#0d111d;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;margin-top:8px}textarea.field{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:12px;background:linear-gradient(100deg,var(--a),var(--b));color:#fff;font-weight:750;padding:12px 18px;cursor:pointer;width:100%;margin-top:12px}.btn.alt{background:#1a2033;border:1px solid var(--line)}
+.prof{display:flex;gap:20px;align-items:center}.prof .av{width:84px;height:84px;font-size:32px}.cnt{display:flex;gap:18px;text-align:center}.cnt b{display:block;font-size:17px}.cnt small{color:var(--muted)}
+.ov{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.sbars{display:flex;gap:4px;padding:12px 12px 0;padding-top:calc(12px + env(safe-area-inset-top))}.sbars i{flex:1;height:3px;background:#ffffff40;border-radius:3px;overflow:hidden}.sbars i b{display:block;height:100%;width:0;background:#fff}
+.sbody{flex:1;display:grid;place-items:center;text-align:center;padding:30px;font-size:26px;font-weight:800;text-shadow:0 2px 12px #0008;background-size:cover}
+.modal{position:fixed;inset:0;background:#000c;z-index:15;overflow:auto;padding:20px 0}.modal .post{background:var(--bg);max-width:520px;margin:auto;border-radius:14px;overflow:hidden}
+.empty{text-align:center;color:var(--muted);padding:50px 20px}
+.note{margin:12px 16px;font-size:12px;color:var(--muted);background:#0d111d;border:1px solid var(--line);border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<div id="app"><header><div class="logo">naina</div><div><button class="ib" id="hshare" title="Invite">✈</button></div></header><main id="main"></main></div>
+<nav><div>
+<button data-v="home" title="Home">⌂</button><button data-v="explore" title="Explore">⌕</button><button class="plus" data-v="create" title="New post">+</button><button data-v="profile" title="Profile">☺</button>
+</div></nav>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e}
+
+// ---------- storage (IndexedDB, falls back to memory) ----------
+let dbp=null;try{dbp=new Promise((ok,no)=>{const r=indexedDB.open('naina-social',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}catch(e){}
+async function load(){if(!dbp)return null;try{const db=await dbp;return await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('state');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function persist(){if(!dbp)return;try{const db=await dbp;db.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){}}
+
+// ---------- generated artwork (no external images) ----------
+function art(seed,size){size=size||640;const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');let s=seed*9301+49297;const r=()=>(s=(s*9301+49297)%233280)/233280;const hue=Math.floor(r()*360);
+const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,`hsl(${hue},75%,55%)`);g.addColorStop(1,`hsl(${(hue+70)%360},80%,30%)`);x.fillStyle=g;x.fillRect(0,0,size,size);
+for(let i=0;i<7;i++){x.globalAlpha=.12+r()*.25;x.fillStyle=`hsl(${(hue+r()*120)%360},85%,${55+r()*25}%)`;x.beginPath();x.arc(r()*size,r()*size,40+r()*size*.3,0,6.283);x.fill()}
+x.globalAlpha=.9;x.fillStyle='#fff3';x.beginPath();x.arc(size*(.25+r()*.5),size*(.2+r()*.3),size*.08,0,6.283);x.fill();x.globalAlpha=1;return c.toDataURL('image/jpeg',.82)}
+
+// ---------- state ----------
+const NAMES=[['aarav','Aarav Mehta','#6c5ce7'],['meera','Meera Iyer','#e84393'],['kabir','Kabir Singh','#00b894'],['zoya','Zoya Khan','#e17055'],['rohan','Rohan Das','#0984e3'],['diya','Diya Sharma','#fdcb6e']];
+const CAPS=['Golden hour never gets old 🌅','सुबह की चाय और ये नज़ारा ☕','Weekend mood: unplugged.','Chasing light, one frame at a time.','घर जैसा कुछ नहीं 🏡','New city, new stories ✨','Colours of today 🎨','Coffee first, everything else later.'];
+let S=null,view='home';
+function seed(){const now=Date.now();S={me:{id:'me',handle:'you',name:'You',bio:'Tap Edit profile to add a bio.',color:'#8b7cff'},users:NAMES.map(n=>({id:n[0],handle:n[0],name:n[1],color:n[2]})),posts:[],seen:{}};
+CAPS.forEach((c,i)=>S.posts.push({id:'p'+i,uid:NAMES[i%NAMES.length][0],img:art(i+3),cap:c,likes:i%3?[NAMES[(i+1)%6][0]]:[],comments:i%2?[{uid:NAMES[(i+2)%6][0],t:'Love this!'}]:[],saved:false,t:now-(i*5+2)*3600e3}));persist()}
+const user=id=>id==='me'?S.me:S.users.find(u=>u.id===id)||{handle:'?',name:'?',color:'#555'};
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
+
+// ---------- components ----------
+function avatar(u,size,extra){return h('div',{class:'av',style:`background:${u.color};${size?`width:${size}px;height:${size}px;`:''}${extra||''}`},(u.name||'?')[0].toUpperCase())}
+
+function postCard(p,inModal){
+  const u=user(p.uid),liked=p.likes.includes('me');
+  const heart=h('div',{class:'heart'},'♥');let lastTap=0;
+  const like=()=>{if(!liked)p.likes.push('me');else p.likes=p.likes.filter(x=>x!=='me');persist();rerender()};
+  const img=h('img',{class:'img',src:p.img,alt:'',onclick:()=>{const n=Date.now();if(n-lastTap<320){if(!p.likes.includes('me')){p.likes.push('me');persist();heart.classList.add('on');setTimeout(rerender,450)}else{heart.classList.add('on');setTimeout(()=>heart.classList.remove('on'),450)}}lastTap=n}});
+  const cin=h('input',{placeholder:'Add a comment…',maxlength:'200'});
+  const send=()=>{const t=cin.value.trim();if(!t)return;p.comments.push({uid:'me',t});persist();rerender()};
+  cin.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+  const shown=p.expanded?p.comments:p.comments.slice(-2);
+  return h('article',{class:'post'},
+    h('div',{class:'ph'},avatar(u),h('div',null,h('b',null,u.handle),h('small',null,ago(p.t)+' ago')),h('div',{class:'sp'}),
+      p.uid==='me'?h('button',{class:'ib',title:'Delete',onclick:()=>{if(confirm('Delete this post?')){S.posts=S.posts.filter(x=>x!==p);persist();rerender()}}},'🗑'):null),
+    h('div',{class:'imgw'},img,heart),
+    h('div',{class:'acts'},
+      h('button',{class:'ib'+(liked?' liked':''),onclick:like},liked?'♥':'♡'),
+      h('button',{class:'ib',onclick:()=>cin.focus()},'💬'),
+      h('button',{class:'ib',onclick:()=>share(p)},'➤'),h('div',{class:'sp'}),
+      h('button',{class:'ib',onclick:()=>{p.saved=!p.saved;persist();rerender()}},p.saved?'★':'☆')),
+    h('div',{class:'meta'},
+      h('b',null,p.likes.length+(p.likes.length===1?' like':' likes')),
+      h('div',{class:'cmt'},h('b',null,u.handle+' '),p.cap),
+      p.comments.length>2&&!p.expanded?h('div',{class:'cm',onclick:()=>{p.expanded=true;rerender()}},'View all '+p.comments.length+' comments'):null,
+      shown.map(c=>h('div',{class:'cmt'},h('b',null,user(c.uid).handle+' '),c.t))),
+    h('div',{class:'add'},cin,h('button',{onclick:send},'Post')));
+}
+async function share(p){const text=(user(p.uid).handle+': '+p.cap);try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()){const SH=(C.Plugins&&C.Plugins.Share)||(C.registerPlugin&&C.registerPlugin('Share'));await SH.share({title:'Naina',text});}else if(navigator.share)await navigator.share({title:'Naina',text});else{await navigator.clipboard.writeText(text);alert('Copied to clipboard')}}catch(e){}}
+
+function openStory(i){
+  const list=[{u:S.me,me:true},...S.users.map(u=>({u}))];let idx=i,timer=null;
+  const bars=h('div',{class:'sbars'}),body=h('div',{class:'sbody'}),top=h('div',{style:'display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff'});
+  const ov=h('div',{class:'ov'},bars,top,body);
+  function close(){clearTimeout(timer);ov.remove();rerender()}
+  function show(){clearTimeout(timer);if(idx<0)idx=0;if(idx>=list.length)return close();const it=list[idx];S.seen[it.u.id]=1;
+    bars.replaceChildren(...list.map((_,k)=>h('i',null,h('b',{style:k<idx?'width:100%':'width:0'}))));
+    const fill=bars.children[idx].firstChild;fill.style.transition='none';fill.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.transition='width 4s linear';fill.style.width='100%'}));
+    top.replaceChildren(avatar(it.u,34),h('b',null,it.u.handle),h('div',{style:'flex:1'}),h('button',{class:'ib',style:'color:#fff',onclick:close},'✕'));
+    body.style.backgroundImage=`url(${art(idx*7+11,480)})`;
+    body.textContent=it.me?'Your story\nShare a moment from Create':'Hello from @'+it.u.handle;body.style.whiteSpace='pre-line';
+    timer=setTimeout(()=>{idx++;show()},4000)}
+  body.addEventListener('click',e=>{const x=e.clientX/innerWidth;idx+=x<.3?-1:1;show()});
+  document.body.append(ov);show();
+}
+
+// ---------- views ----------
+function home(){
+  const st=h('div',{class:'stories'},[{u:S.me,l:'Your story'},...S.users.map(u=>({u,l:u.handle}))].map((s,i)=>h('div',{class:'story',onclick:()=>openStory(i)},h('div',{class:'ring'+(S.seen[s.u.id]?' seen':'')},avatar(s.u)),s.l)));
+  const posts=[...S.posts].sort((a,b)=>b.t-a.t);
+  return h('div',null,st,posts.length?posts.map(p=>postCard(p)):h('div',{class:'empty'},'No posts yet. Tap + to share the first one.'));
+}
+function explore(){
+  const posts=[...S.posts].sort((a,b)=>b.likes.length-a.likes.length||b.t-a.t);
+  return h('div',null,h('div',{class:'pad'},h('input',{class:'field',style:'margin:0',placeholder:'Search captions or people',oninput:e=>{const q=e.target.value.toLowerCase();g.replaceChildren(...fill(q))}})),g=h('div',{class:'grid'},fill('')));
+  function fill(q){return posts.filter(p=>!q||p.cap.toLowerCase().includes(q)||user(p.uid).handle.includes(q)).map(p=>h('img',{src:p.img,alt:'',onclick:()=>modal(p)}))}
+  var g;
+}
+let modalPost=null;
+function closeModal(){modalPost=null;document.querySelectorAll('.modal').forEach(m=>m.remove())}
+function modal(p){closeModal();modalPost=p;const m=h('div',{class:'modal',onclick:e=>{if(e.target===m)closeModal()}},postCard(p));document.body.append(m)}
+function create(){
+  let data=null;const prev=h('img',{class:'img',style:'display:none;border-radius:12px'});
+  const file=h('input',{type:'file',accept:'image/*',style:'display:none',onchange:async e=>{const f=e.target.files[0];if(!f)return;data=await shrink(f);prev.src=data;prev.style.display='block'}});
+  const cap=h('textarea',{class:'field',placeholder:'Write a caption…',maxlength:'500'});
+  return h('div',{class:'pad'},h('h2',{style:'margin:0 0 10px'},'New post'),file,
+    h('button',{class:'btn alt',style:'margin:0',onclick:()=>file.click()},'Choose a photo'),prev,
+    h('button',{class:'btn alt',onclick:()=>{data=art(Date.now()%9973);prev.src=data;prev.style.display='block'}},'Or generate artwork'),cap,
+    h('button',{class:'btn',onclick:()=>{if(!data){alert('Choose a photo first');return}S.posts.push({id:'p'+Date.now(),uid:'me',img:data,cap:cap.value.trim(),likes:[],comments:[],saved:false,t:Date.now()});persist();setView('home')}},'Share'));
+}
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const m=1080,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas'),w=Math.round(i.width*k),hh=Math.round(i.height*k),s=Math.min(w,hh);c.width=c.height=Math.min(s,1080);c.getContext('2d').drawImage(i,(w-s)/2/k,(hh-s)/2/k,s/k,s/k,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};i.src=r.result};r.readAsDataURL(file)})}
+function profile(){
+  const mine=S.posts.filter(p=>p.uid==='me'),likes=mine.reduce((n,p)=>n+p.likes.length,0);let editing=false;
+  const wrap=h('div');
+  function draw(){
+    const m=S.me;
+    wrap.replaceChildren(h('div',{class:'pad'},
+      h('div',{class:'prof'},avatar(m),h('div',{class:'cnt'},h('div',null,h('b',null,mine.length),h('small',null,'posts')),h('div',null,h('b',null,likes),h('small',null,'likes')),h('div',null,h('b',null,S.posts.filter(p=>p.saved).length),h('small',null,'saved')))),
+      editing?h('div',null,
+        h('input',{class:'field',id:'en',value:m.name,placeholder:'Name'}),h('input',{class:'field',id:'eh',value:m.handle,placeholder:'username'}),h('textarea',{class:'field',id:'eb'},m.bio),
+        h('div',{style:'display:flex;gap:8px;margin-top:8px'},['#8b7cff','#ff5d8f','#00b894','#0984e3','#e17055','#fdcb6e'].map(c=>h('button',{style:`width:30px;height:30px;border-radius:50%;border:2px solid ${c===m.color?'#fff':'transparent'};background:${c}`,onclick:()=>{m.color=c;persist();draw()}}))),
+        h('button',{class:'btn',onclick:()=>{m.name=$('#en').value.trim()||'You';m.handle=($('#eh').value.trim()||'you').toLowerCase().replace(/[^a-z0-9_.]/g,'');m.bio=$('#eb').value;editing=false;persist();draw()}},'Save')):
+      h('div',null,h('div',{style:'margin-top:12px'},h('b',null,m.name),h('div',{style:'color:var(--muted)'},'@'+m.handle)),h('div',{style:'margin-top:6px'},m.bio),h('button',{class:'btn alt',onclick:()=>{editing=true;draw()}},'Edit profile')),
+      mine.length?null:h('div',{class:'empty'},'Your posts will appear here.')),
+      mine.length?h('div',{class:'grid'},[...mine].reverse().map(p=>h('img',{src:p.img,alt:'',onclick:()=>modal(p)}))):null,
+      h('div',{class:'note'},'Naina Social is a local demo: your posts, likes and comments are saved only on this device. Sharing with other people needs a server, which can be added later.'),
+      h('div',{class:'pad'},h('button',{class:'btn alt',onclick:()=>{if(confirm('Reset all demo data?')){seed();setView('home')}}},'Reset demo data')));
+  }
+  draw();return wrap;
+}
+
+// ---------- shell ----------
+const main=$('#main');
+const views={home,explore,create,profile};
+function rerender(){const y=scrollY;main.replaceChildren(views[view]());if(modalPost){if(S.posts.includes(modalPost))modal(modalPost);else closeModal()}scrollTo(0,y)}
+function setView(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));closeModal();main.replaceChildren(views[v]());scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('#hshare').addEventListener('click',()=>share({uid:'me',cap:'Join me on Naina Social!'}));
+(async()=>{S=await load();if(!S||!S.posts)seed();setView('home')})();
+})();
+</script>
+</body></html>
